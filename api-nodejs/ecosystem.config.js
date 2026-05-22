@@ -3,7 +3,7 @@ module.exports = {
       {
          name: "productApi",
 
-         script: "./src/server.js",
+         script: "./index.js",
 
          env: {
             NODE_ENV: "development",
