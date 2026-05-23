@@ -6,7 +6,7 @@ module.exports = {
          script: "./index.js",
 
          env: {
-            NODE_ENV: "development",
+            NODE_ENV: "production",
          },
 
          error_file: "./logs/error.log",

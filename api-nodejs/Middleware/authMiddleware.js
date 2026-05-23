@@ -3,7 +3,7 @@ function authMiddleware(req,res,next){
   try{
     auth=req.headers.authorization;
     if(!auth){
-        res.status(401).json({
+        return res.status(401).json({
             message:"token is missing"
         });
     }
@@ -12,7 +12,7 @@ function authMiddleware(req,res,next){
     req.user=decoded;
     next();
   }catch(error){
-    res.status(401).json({
+    return res.status(401).json({
         message:"invalid token",
         error:error
     });
