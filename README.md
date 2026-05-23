@@ -142,12 +142,19 @@ body(the new status of the product id):{
     }
 }
 
-Notes:
+Assumptions:
 *JWT token is generated manually and stored in environment
-variables and also it verified on every request via middleware
-*Tokens never logged or exposed to client
-*MongoDB is running locally on port 27017
-*Products have 3 statuses : draft,published,archived
-*Input validated with Zod before reaching controller
-*Added Next.js API proxy routes to hide backend URL and token from browser
-*Added Zod validation on frontend to validate API responses before rendering
+variables.
+*MongoDB is running locally on port 27017.
+*Products have 3 statuses : draft,published,archived.
+
+Security Notes:
+*JWT token verified on every request via middleware.
+*Tokens never logged or exposed to client.
+*Input validated with Zod before reaching controller.
+*Stack traces never returned to client.
+*API token stored in environment variables, never hardcoded.
+
+Improvements:
+*Added Next.js API proxy routes to hide backend URL and token from browser.
+*Added Zod validation on frontend to validate API responses before rendering.
